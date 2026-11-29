@@ -1,7 +1,7 @@
 include:
   - board: nice_nano_v2
-    shield: nullbits_snap_left
+    shield: snap_left
   - board: nice_nano_v2
-    shield: nullbits_snap_right
+    shield: snap_right
   - board: nice_nano_v2
     shield: settings_reset
