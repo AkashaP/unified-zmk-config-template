@@ -1,7 +1,12 @@
 include:
   - board: nice_nano_v2
-    shield: nullbits_snap_left
+    shield: snap_left
   - board: nice_nano_v2
-    shield: nullbits_snap_right
+    shield: snap_right
   - board: nice_nano_v2
     shield: settings_reset
+  # Right half as a standalone (non-split) keyboard, for testing it over USB on its own
+  - board: nice_nano_v2
+    shield: snap_right
+    cmake-args: -DCONFIG_ZMK_SPLIT=n -DCONFIG_ZMK_KEYBOARD_NAME=\"SNAP_R\"
+    artifact-name: snap_right_standalone-nice_nano_v2-zmk
