@@ -1,0 +1,8 @@
+file_format: "1"
+id: snap_probe
+name: SNAP pin probe
+type: shield
+url: https://nullbits.co/snap
+requires: [pro_micro]
+features:
+  - keys

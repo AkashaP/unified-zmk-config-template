@@ -1,0 +1,44 @@
+/*
+ * Pin probe for the SNAP right half: every relevant controller pin is read
+ * directly (pull-up, active low), bypassing the column demux.
+ * Pin -> key:  rows 21 A, 20 B, 19 C, 18 D, 15 E, 14 F
+ *              demux address 6 G, 5 H, 4 I
+ *              extra key 10 J, encoder 9 K, 8 L, pin 7 M
+ */
+#include <dt-bindings/zmk/matrix_transform.h>
+
+/ {
+    chosen {
+        zmk,kscan = &kscan_probe;
+        zmk,matrix-transform = &probe_transform;
+    };
+
+    probe_transform: probe_transform {
+        compatible = "zmk,matrix-transform";
+        rows = <1>;
+        columns = <13>;
+        map = <
+            RC(0,0) RC(0,1) RC(0,2) RC(0,3) RC(0,4) RC(0,5) RC(0,6)
+            RC(0,7) RC(0,8) RC(0,9) RC(0,10) RC(0,11) RC(0,12)
+        >;
+    };
+
+    kscan_probe: kscan_probe {
+        compatible = "zmk,kscan-gpio-direct";
+        input-gpios
+            = <&pro_micro 21 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+            , <&pro_micro 20 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+            , <&pro_micro 19 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+            , <&pro_micro 18 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+            , <&pro_micro 15 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+            , <&pro_micro 14 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+            , <&pro_micro 6  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+            , <&pro_micro 5  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+            , <&pro_micro 4  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+            , <&pro_micro 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+            , <&pro_micro 9  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+            , <&pro_micro 8  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+            , <&pro_micro 7  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+            ;
+    };
+};

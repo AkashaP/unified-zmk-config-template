@@ -1,0 +1,6 @@
+if SHIELD_SNAP_PROBE
+
+config ZMK_KEYBOARD_NAME
+    default "SNAP_PROBE"
+
+endif
